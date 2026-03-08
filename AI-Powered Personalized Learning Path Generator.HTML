@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Learning Path Generator</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #6366f1;
+            --bg: #f8fafc;
+            --text: #1f2933;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: auto;
+            opacity: 0.95;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input, select, textarea, button {
+            padding: 0.7rem;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 1rem;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .tooltip {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .learning-path {
+            margin-top: 1.5rem;
+        }
+
+        .step {
+            background: #eef2ff;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            border-radius: 6px;
+            margin-bottom: 0.8rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #111827;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AI-Powered Personalized Learning Path Generator</h1>
+    <p>
+        Discover a smart, adaptive learning journey tailored to your goals, skills, and preferences —
+        powered by simulated artificial intelligence.
+    </p>
+</header>
+
+<main>
+
+    <!-- Introduction -->
+    <section class="card">
+        <h2>How It Works</h2>
+        <p>
+            Our AI analyzes your learning goals, current skill level, and preferred learning style
+            to generate a customized step-by-step learning path.
+        </p>
+        <p class="tooltip">
+            💡 Tip: This demo simulates AI decision-making using smart rules and logic in JavaScript.
+        </p>
+    </section>
+
+    <!-- User Input Form -->
+    <section class="card">
+        <h2>Create Your Learning Path</h2>
+
+        <form id="learningForm">
+            <div>
+                <label>Learning Goal</label>
+                <input type="text" id="goal" placeholder="e.g., Become a Web Developer" required>
+            </div>
+
+            <div>
+                <label>Current Skill Level</label>
+                <select id="level">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Preferred Learning Style</label>
+                <select id="style">
+                    <option value="visual">Visual (Videos & Diagrams)</option>
+                    <option value="reading">Reading (Articles & Docs)</option>
+                    <option value="hands-on">Hands-On (Projects & Practice)</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Available Time Per Week (hours)</label>
+                <input type="number" id="time" min="1" max="40" value="5">
+            </div>
+
+            <button type="submit">Generate Learning Path</button>
+        </form>
+    </section>
+
+    <!-- Learning Path Output -->
+    <section class="card learning-path">
+        <h2>Your Personalized Learning Path</h2>
+        <div id="output">
+            <p class="tooltip">
+                Fill in your details and click <strong>Generate Learning Path</strong> to see AI-driven recommendations.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 AI Learning Path Generator | Educational Technology Demo
+</footer>
+
+<script>
+    const form = document.getElementById("learningForm");
+    const output = document.getElementById("output");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const goal = document.getElementById("goal").value;
+        const level = document.getElementById("level").value;
+        const style = document.getElementById("style").value;
+        const time = document.getElementById("time").value;
+        let steps = [];
+        // Simulated AI Logic
+        if (level === "beginner") {
+            steps.push("Build strong fundamentals related to your goal.");
+            steps.push("Learn basic concepts with simple examples.");
+        } else if (level === "intermediate") {
+            steps.push("Strengthen core concepts and fill knowledge gaps.");
+            steps.push("Apply concepts to small real-world problems.");
+        } else {
+            steps.push("Master advanced concepts and best practices.");
+            steps.push("Work on complex, industry-level projects.");
+        }
+        if (style === "visual") {
+            steps.push("Use video tutorials, diagrams, and visual explanations.");
+        } else if (style === "reading") {
+            steps.push("Study well-structured articles, books, and documentation.");
+        } else {
+            steps.push("Focus on hands-on projects and practical exercises.");
+        }
+        steps.push(`Dedicate around ${time} hours per week to consistent learning.`);
+        steps.push("Review progress weekly and adjust the learning plan dynamically.");
+
+        // Render Output
+        output.innerHTML = `
+            <p><strong>Goal:</strong> ${goal}</p>
+            <p class="tooltip">🤖 AI analyzed your inputs and generated the following path:</p>
+            <div>
+                ${steps.map(step => `<div class="step">${step}</div>`).join("")}
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
